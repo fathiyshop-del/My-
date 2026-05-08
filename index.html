@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>  و حبيب ملااك محمد | مطور ومبرمج</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --card: #1a1a26;
+      --accent: #00f5a0;
+      --accent2: #00d9f5;
+      --text: #e8e8f0;
+      --muted: #6b6b8a;
+      --border: #2a2a3a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,245,160,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,160,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glow blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -200px; }
+    .blob-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 100px; left: -100px; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* SECTIONS */
+    section { position: relative; z-index: 1; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 10% 4rem;
+    }
+
+    .hero-content { max-width: 700px; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,245,160,0.08);
+      border: 1px solid rgba(0,245,160,0.2);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-tag span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 1.5s infinite; }
+
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      transition: all 0.3s;
+    }
+    .badge:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      border: none;
+    }
+    .btn-primary:hover { background: #00d98e; transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,245,160,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+    /* Floating terminal card */
+    .hero-terminal {
+      position: absolute;
+      left: 10%;
+      bottom: 8%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      animation: fadeUp 0.6s 0.6s ease both;
+      min-width: 280px;
+    }
+    .hero-terminal .t-line { margin: 0.2rem 0; }
+    .hero-terminal .t-green { color: var(--accent); }
+    .hero-terminal .t-blue { color: var(--accent2); }
+    .hero-terminal .cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent); animation: blink 1s infinite; vertical-align: middle; }
+
+    /* ABOUT */
+    #about {
+      padding: 6rem 10%;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 2rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 2;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p strong { color: var(--accent); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+    .stat-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+
+    /* SKILLS */
+    #skills {
+      padding: 6rem 10%;
+      background: var(--surface);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .skill-card:hover { border-color: rgba(0,245,160,0.3); transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .skill-card:hover::before { transform: scaleX(1); }
+
+    .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .skill-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .skill-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    .skill-bar-wrap { margin-top: 1rem; }
+    .skill-bar-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.8rem; margin-bottom: 0.4rem; }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 1.5s ease; }
+
+    /* PROJECTS */
+    #projects { padding: 6rem 10%; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 25px 70px rgba(0,0,0,0.5); border-color: rgba(0,245,160,0.3); }
+
+    .project-img {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-img-1 { background: linear-gradient(135deg, #0d2818, #1a3a2a); }
+    .project-img-2 { background: linear-gradient(135deg, #0d1a28, #1a2a3a); }
+    .project-img-3 { background: linear-gradient(135deg, #1a0d28, #2a1a3a); }
+
+    .project-body { padding: 1.5rem; }
+    .project-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .project-tag {
+      background: rgba(0,245,160,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(0,245,160,0.2);
+      padding: 0.2rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    /* CONTACT */
+    #contact {
+      padding: 6rem 10%;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .contact-box {
+      max-width: 600px;
+      margin: 3rem auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+    }
+
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; line-height: 1.8; }
+
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 10%;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 7rem 5% 4rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      #about, #skills, #projects, #contact { padding: 4rem 5%; }
+      .hero-terminal { display: none; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">&lt;WAMSI /&gt;</div>
+    <ul class="nav-links">
+      <li><a href="#about">عني</a></li>
+      <li><a href="#skills">مهاراتي</a></li>
+      <li><a href="#projects">مشاريعي</a></li>
+      <li><a href="#contact">تواصل معي</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span></span>
+        مطور ومبرمج شاب
+      </div>
+      <h1 class="hero-name">
+       <span class="highlight" >حبيب ملاك</span><br/>
+      </h1>
+      <p class="hero-sub">
+        طالب في السنة الأولى ثانوي، شغوف بالبرمجة وهندسة الأنظمة المضمّنة.<br/>
+        أبني مشاريع حقيقية بـ Arduino وأتعلم كل يوم أكثر.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">⚡ Arduino</span>
+        <span class="badge">🔧 Embedded Systems</span>
+        <span class="badge">💻 Programming</span>
+        <span class="badge">📚 TSRE & Économie</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">🚀 مشاريعي</a>
+        <a href="#contact" class="btn btn-outline">تواصل معي</a>
+      </div>
+    </div>
+
+    <div class="hero-terminal">
+      <div class="t-line"><span class="t-green">wamsi@dev</span>:<span class="t-blue">~</span>$ whoami</div>
+      <div class="t-line" style="color: var(--text);">Mohammed Wamsi</div>
+      <div class="t-line"><span class="t-green">wamsi@dev</span>:<span class="t-blue">~</span>$ cat skills.txt</div>
+      <div class="t-line" style="color: var(--text);">Arduino, C++, Electronics...</div>
+      <div class="t-line"><span class="t-green">wamsi@dev</span>:<span class="t-blue">~</span>$ <span class="cursor"></span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="fade-in">
+      <p class="section-label">// 01 — عني</p>
+      <h2 class="section-title">من أنا؟</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            <strong>حبيب ملاك</strong>، طالب في <strong>السنة الأولى ثانوي</strong>، وأنا مهندس شاب شغوف بعالم التقنية والبرمجة.
+          </p>
+          <p>
+            أعمل على مشاريع حقيقية باستخدام <strong>Arduino</strong> وأتعلم كيف تعمل الأنظمة الإلكترونية من الداخل. بالنسبة لي، البرمجة ليست مجرد كود — بل هي طريقة للتفكير وحل المشكلات.
+          </p>
+          <p>
+            إلى جانب البرمجة، أدرس <strong>تسيير واقتصاد</strong> مما يعطيني نظرة شاملة تجمع بين العقل التقني والتفكير الاقتصادي.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">1</div>
+            <div class="stat-label">ثانوي</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">مشاريع Arduino</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">شغف بالتعلم</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">🔥</div>
+            <div class="stat-label">ذكاء + إبداع</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="fade-in">
+      <p class="section-label">// 02 — مهاراتي</p>
+      <h2 class="section-title">ماذا أتقن؟</h2>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-icon">🔌</div>
+          <div class="skill-name">Arduino</div>
+          <div class="skill-desc">برمجة وتصميم دوائر إلكترونية وتطوير أنظمة مضمّنة.</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>المستوى</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">💡</div>
+          <div class="skill-name">Électronique</div>
+          <div class="skill-desc">فهم الدوائر الإلكترونية، المستشعرات، والمحركات.</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>المستوى</span><span>70%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">💻</div>
+          <div class="skill-name">C / C++</div>
+          <div class="skill-desc">لغة البرمجة الأساسية لتطوير مشاريع Arduino والأنظمة المضمّنة.</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>المستوى</span><span>65%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">تسيير واقتصاد</div>
+          <div class="skill-desc">فهم الاقتصاد وإدارة الأعمال، مما يكمّل التفكير التقني.</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>المستوى</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🧠</div>
+          <div class="skill-name">حل المشكلات</div>
+          <div class="skill-desc">التفكير المنطقي والتحليلي لإيجاد حلول إبداعية.</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>المستوى</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">📐</div>
+          <div class="skill-name">تصميم المشاريع</div>
+          <div class="skill-desc">التخطيط وتنفيذ مشاريع تقنية من الفكرة إلى الواقع.</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>المستوى</span><span>70%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="fade-in">
+      <p class="section-label">// 03 — مشاريعي</p>
+      <h2 class="section-title">ما الذي بنيته؟</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-img project-img-1">🤖</div>
+          <div class="project-body">
+            <div class="project-title">روبوت Arduino ذكي</div>
+            <div class="project-desc">روبوت متحرك مبرمج بـ Arduino يستطيع تجنب العوائق تلقائياً باستخدام مستشعرات بالموجات فوق الصوتية.</div>
+            <div class="project-tags">
+              <span class="project-tag">Arduino</span>
+              <span class="project-tag">C++</span>
+              <span class="project-tag">Sensors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-img project-img-2">💡</div>
+          <div class="project-body">
+            <div class="project-title">نظام إضاءة ذكي</div>
+            <div class="project-desc">نظام تحكم تلقائي في الإضاءة يعمل بمستشعر الضوء والحركة، يوفر الطاقة ويعمل بشكل مستقل.</div>
+            <div class="project-tags">
+              <span class="project-tag">Arduino</span>
+              <span class="project-tag">Electronics</span>
+              <span class="project-tag">IoT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-img project-img-3">🌡️</div>
+          <div class="project-body">
+            <div class="project-title">محطة رصد مناخية</div>
+            <div class="project-desc">جهاز يقيس درجة الحرارة والرطوبة ويعرضها على شاشة LCD، مع تنبيهات صوتية عند تجاوز الحدود.</div>
+            <div class="project-tags">
+              <span class="project-tag">Arduino</span>
+              <span class="project-tag">DHT11</span>
+              <span class="project-tag">LCD</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="fade-in">
+      <p class="section-label">// 04 — تواصل معي</p>
+      <h2 class="section-title">هل تريد التعاون؟</h2>
+      <div class="contact-box">
+        <p>
+          أنا دائماً مفتوح للتعاون في مشاريع تقنية جديدة، أو لتبادل الأفكار والخبرات. لا تتردد في التواصل معي!
+        </p>
+        <div class="contact-links">
+          <a href="https://www.instagram.com/__p.s1" target="_blank" class="contact-link">📸 Instagram</a>
+          <a href="#" class="contact-link">💬 واتساب</a>
+          <a href="#" class="contact-link">🐙 GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>صُنع بـ ❤️ بواسطة <strong style="color:var(--accent)">حبيب ملاك</strong></span>
+    <span style="font-family:'Space Mono',monospace; font-size:0.75rem;">&lt;/code&gt; © 2026</span>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Animate skill bars when visible
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+            const w = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => { bar.style.width = w; }, 100);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('#skills').forEach(el => barObserver.observe(el));
+  </script>
+</body>
+</html>
